@@ -12,29 +12,34 @@ public class OceanBackground extends View {
     public OceanBackground(Context c) {
         super(c);
         density = getResources().getDisplayMetrics().density;
-        setLayerType(View.LAYER_TYPE_SOFTWARE,null);
     }
 
     @Override protected void onDraw(Canvas c) {
         super.onDraw(c);
         float w=getWidth(), h=getHeight();
 
+        c.drawColor(Color.rgb(3,18,34));
+
         p.setShader(new LinearGradient(0,0,w,h,
-            new int[]{Color.rgb(3,28,52),Color.rgb(5,65,87),
-            Color.rgb(2,17,38)},null,Shader.TileMode.CLAMP));
+            new int[]{
+                Color.rgb(3,25,48),
+                Color.rgb(4,48,68),
+                Color.rgb(2,15,32)
+            },null,Shader.TileMode.CLAMP));
         c.drawRect(0,0,w,h,p);
         p.setShader(null);
 
         for(int i=0;i<7;i++) {
             float x=(float)(w*(0.12+0.13*i)+Math.sin(phase+i)*25*density);
-            p.setShader(new RadialGradient(x,0, h*0.8f,
-                new int[]{Color.argb(35,83,232,235),
-                Color.TRANSPARENT},null,Shader.TileMode.CLAMP));
-            c.drawCircle(x,0,h*0.8f,p);
+            p.setShader(new RadialGradient(x,0,h*.8f,
+                new int[]{Color.argb(48,30,205,220),
+                Color.argb(0,30,205,220)},
+                null,Shader.TileMode.CLAMP));
+            c.drawCircle(x,0,h*.8f,p);
             p.setShader(null);
         }
 
-        p.setColor(Color.argb(20,111,236,239));
+        p.setColor(Color.argb(24,90,225,235));
         p.setStrokeWidth(1.2f*density);
         for(int i=0;i<5;i++) {
             float y=(h*(i+1)/6f)+(float)Math.sin(phase+i)*12*density;
@@ -44,7 +49,7 @@ public class OceanBackground extends View {
             c.drawPath(path,p);
         }
 
-        phase+=0.012f;
+        phase+=.012f;
         postInvalidateDelayed(45);
     }
 }
